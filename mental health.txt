@@ -1,0 +1,41 @@
+window.onload = function() {
+    function analyzeMood() {
+        const userText = document.getElementById("userInput").value.trim();
+        const tips = [
+            "Take a deep breath 🌿",
+            "Drink some water 💧",
+            "Call a friend ☎️",
+            "Listen to calming music 🎶",
+            "Write your thoughts in a journal 📖",
+            "Go for a short walk 🚶‍♂️"
+        ];
+
+        if (!userText) {
+            document.getElementById("response").innerHTML = "Please type how you are feeling above 👆";
+            return;
+        }
+
+        let sentiment = 0;
+        const positiveWords = ["happy", "good", "great", "awesome", "fantastic", "excited"];
+        const negativeWords = ["sad", "bad", "tired", "angry", "depressed", "anxious"];
+
+        positiveWords.forEach(word => {
+            if (userText.toLowerCase().includes(word)) sentiment += 1;
+        });
+
+        negativeWords.forEach(word => {
+            if (userText.toLowerCase().includes(word)) sentiment -= 1;
+        });
+
+        let moodMessage = "";
+        if (sentiment > 0) moodMessage = "😊 You seem positive today! Keep it up!";
+        else if (sentiment < 0) moodMessage = "💙 You seem a bit low. Remember, tough times will pass.";
+        else moodMessage = "😌 You seem calm or neutral. Stay balanced!";
+
+        const tip = tips[Math.floor(Math.random() * tips.length)];
+        document.getElementById("response").innerHTML = `${moodMessage}<br>💡 Tip: ${tip}`;
+    }
+
+    // Attach function to button
+    document.querySelector("button").onclick = analyzeMood;
+};
